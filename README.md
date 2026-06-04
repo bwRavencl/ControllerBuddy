@@ -272,7 +272,9 @@ ControllerBuddy makes use of these awesome software technologies and libraries:
 | **Code Formatting**  | [Eclipse JDT](https://projects.eclipse.org/projects/eclipse.jdt), [Eclipse WTP](https://projects.eclipse.org/projects/webtools), [ktfmt](https://kotlin.github.io/ktfmt), [Spotless](https://github.com/diffplug/spotless)                             |
 | **Testing**          | [JaCoCo](https://www.jacoco.org/jacoco), [JUnit](https://junit.org), [Mockito](https://mockito.org)                                                                                                                                                    |
 
-## 🛠️ Building
+## 🛠️ Development
+
+### 🏗️ Building
 
 If you want to build ControllerBuddy from source, this section might be helpful to get you started.
 
@@ -298,6 +300,31 @@ ControllerBuddy uses the Gradle build system, the following Gradle tasks are sup
 | Create a ZIP-compressed jpackage image     | `gradlew distZip`            |
 | Create a TGZ-compressed jpackage image     | `gradlew distTar`            |
 | Delete build directory and generated files | `gradlew clean`              |
+
+### 📦 Development Container
+
+A [dev container](https://containers.dev) configuration is available in `.devcontainer/`, preconfigured with Wayland display forwarding and `/dev/input` + `/dev/uinput` device passthrough.
+
+> [!IMPORTANT]
+> This setup only supports Linux hosts running a Wayland compositor.
+> Ensure the `uinput` kernel module is loaded and your host user has access to `/dev/uinput`.
+
+1. Create and start the container:
+
+    ```sh
+    devcontainer up \
+        --mount "type=bind,source=\$(realpath ../ControllerBuddy-Profiles),target=/workspaces/ControllerBuddy-Profiles"
+    ```
+
+2. Build and launch ControllerBuddy inside the container:
+
+    ```sh
+    devcontainer exec ./gradlew run
+    ```
+
+> [!IMPORTANT]
+> The `--mount` flag of the `devcontainer up` command is optional and assumes that `ControllerBuddy-Profiles` is cloned alongside the `ControllerBuddy` repository.
+> Adjust the source path as needed, or omit the flag entirely if you do not need access to the profiles repository.
 
 ## ⚖️ License
 

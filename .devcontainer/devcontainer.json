@@ -1,0 +1,31 @@
+{
+  "name": "ControllerBuddy",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "mounts": [
+    "source=${localEnv:XDG_RUNTIME_DIR}/${localEnv:WAYLAND_DISPLAY},target=/tmp/${localEnv:WAYLAND_DISPLAY},type=bind,consistency=cached",
+    "source=gradle-cache-${devcontainerId},target=/home/vscode/.gradle,type=volume"
+  ],
+  "containerEnv": {
+    "CONTROLLER_BUDDY_PROFILES_DIR": "/workspaces/ControllerBuddy-Profiles",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "/tmp"
+  },
+  "runArgs": [
+    "--device=/dev/input:/dev/input",
+    "--device=/dev/uinput:/dev/uinput",
+    "--security-opt=label=disable",
+    "--security-opt=no-new-privileges"
+  ],
+  "remoteUser": "vscode",
+  "postCreateCommand":  "git submodule update --init",
+  "customizations": {
+    "jetbrains": {
+      "plugins": [
+        "EclipseCodeFormatter",
+        "com.facebook.ktfmt_idea_plugin"
+      ]
+    }
+  }
+}

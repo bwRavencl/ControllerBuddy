@@ -310,6 +310,7 @@ spotless {
     target(
         "**/*.properties",
         "**/*.yml",
+        ".devcontainer/",
         "src/**/resources/META-INF/services/",
     )
     targetExclude(sdlGameControllerDBExclusion)
