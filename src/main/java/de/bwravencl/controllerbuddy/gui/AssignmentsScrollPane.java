@@ -149,30 +149,31 @@ final class AssignmentsScrollPane extends JScrollPane {
 
 		constraints.gridx = 4;
 		constraints.gridy = 2;
-		assignmentsPanel.add(new FourWay(this, Main.strings.getString("Y_BUTTON"),
+		assignmentsPanel.add(new FourWay(this, "Y_BUTTON",
 				new ControllerComponent(mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_NORTH),
-				Main.strings.getString("X_BUTTON"),
+				"X_BUTTON",
 				new ControllerComponent(mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_WEST),
-				Main.strings.getString("B_BUTTON"),
+				"B_BUTTON",
 				new ControllerComponent(mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_EAST),
-				Main.strings.getString("A_BUTTON"), new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
+				"A_BUTTON", new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
 						SDLGamepad.SDL_GAMEPAD_BUTTON_SOUTH)),
 				constraints);
 
 		constraints.gridx = 1;
 		constraints.gridy = 3;
-		assignmentsPanel.add(new FourWay(this, Main.strings.getString("DPAD_UP"),
-				new ControllerComponent(
-						mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_UP),
-				Main.strings.getString("DPAD_LEFT"),
-				new ControllerComponent(
-						mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_LEFT),
-				Main.strings.getString("DPAD_RIGHT"),
-				new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
-						SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_RIGHT),
-				Main.strings.getString("DPAD_DOWN"), new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
-						SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_DOWN)),
-				constraints);
+		assignmentsPanel
+				.add(new FourWay(this, "DPAD_UP",
+						new ControllerComponent(
+								mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_UP),
+						"DPAD_LEFT",
+						new ControllerComponent(
+								mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_LEFT),
+						"DPAD_RIGHT",
+						new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
+								SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_RIGHT),
+						"DPAD_DOWN", new ControllerComponent(mainFrame, ControllerComponentType.BUTTON,
+								SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_DOWN)),
+						constraints);
 
 		constraints.gridx = 3;
 		constraints.gridy = 3;
@@ -1129,21 +1130,25 @@ final class AssignmentsScrollPane extends JScrollPane {
 		/// directions.
 		///
 		/// @param assignmentsScrollPane the parent assignments scroll pane
-		/// @param upTitle the localized label for the up button
+		/// @param upLabelKey the resource bundle key used to look up the localized
+		/// label for the up button
 		/// @param upControllerComponent the controller component for the up direction
-		/// @param leftTitle the localized label for the left button
+		/// @param leftLabelKey the resource bundle key used to look up the localized
+		/// label for the left button
 		/// @param leftControllerComponent the controller component for the left
 		/// direction
-		/// @param rightTitle the localized label for the right button
+		/// @param rightLabelKey the resource bundle key used to look up the localized
+		/// label for the right button
 		/// @param rightControllerComponent the controller component for the right
 		/// direction
-		/// @param downTitle the localized label for the down button
+		/// @param downLabelKey the resource bundle key used to look up the localized
+		/// label for the down button
 		/// @param downControllerComponent the controller component for the down
 		/// direction
-		private FourWay(final AssignmentsScrollPane assignmentsScrollPane, final String upTitle,
-				final ControllerComponent upControllerComponent, final String leftTitle,
-				final ControllerComponent leftControllerComponent, final String rightTitle,
-				final ControllerComponent rightControllerComponent, final String downTitle,
+		private FourWay(final AssignmentsScrollPane assignmentsScrollPane, final String upLabelKey,
+				final ControllerComponent upControllerComponent, final String leftLabelKey,
+				final ControllerComponent leftControllerComponent, final String rightLabelKey,
+				final ControllerComponent rightControllerComponent, final String downLabelKey,
 				final ControllerComponent downControllerComponent) {
 			super(new GridBagLayout());
 
@@ -1156,16 +1161,20 @@ final class AssignmentsScrollPane extends JScrollPane {
 
 			constraints.gridx = 1;
 			constraints.gridy = 0;
-			add(assignmentsScrollPane.createComponentButton(upTitle, upControllerComponent), constraints);
+			add(assignmentsScrollPane.createComponentButton(Main.strings.getString(upLabelKey), upControllerComponent),
+					constraints);
 			constraints.gridx = 0;
 			constraints.gridy = 1;
-			add(assignmentsScrollPane.createComponentButton(leftTitle, leftControllerComponent), constraints);
+			add(assignmentsScrollPane.createComponentButton(Main.strings.getString(leftLabelKey),
+					leftControllerComponent), constraints);
 			constraints.gridx = 2;
 			constraints.gridy = 1;
-			add(assignmentsScrollPane.createComponentButton(rightTitle, rightControllerComponent), constraints);
+			add(assignmentsScrollPane.createComponentButton(Main.strings.getString(rightLabelKey),
+					rightControllerComponent), constraints);
 			constraints.gridx = 1;
 			constraints.gridy = 2;
-			add(assignmentsScrollPane.createComponentButton(downTitle, downControllerComponent), constraints);
+			add(assignmentsScrollPane.createComponentButton(Main.strings.getString(downLabelKey),
+					downControllerComponent), constraints);
 		}
 	}
 
