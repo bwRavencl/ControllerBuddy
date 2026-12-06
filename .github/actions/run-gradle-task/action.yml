@@ -20,7 +20,7 @@ runs:
       shell: bash
       env:
         JAVA_VERSION: 25.0.5.1
-        JBR_BUILD: 635.102
+        JBR_BUILD: 635.117
       run: |
         case "$RUNNER_OS" in
           Linux)   jdk_os=linux ;;
