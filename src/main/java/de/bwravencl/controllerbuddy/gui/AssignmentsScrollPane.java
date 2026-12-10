@@ -39,6 +39,8 @@ import java.awt.Stroke;
 import java.awt.TexturePaint;
 import java.awt.Transparency;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Arc2D;
 import java.awt.geom.Area;
@@ -1092,6 +1094,18 @@ final class AssignmentsScrollPane extends JScrollPane {
 		@Override
 		public void actionPerformed(final ActionEvent e) {
 			final var editComponentDialog = new EditActionsDialog(mainFrame, controllerComponent, name);
+			editComponentDialog.addWindowListener(new WindowAdapter() {
+
+				@Override
+				public void windowClosed(final WindowEvent e) {
+					mainFrame.setEditActionsDialogOpen(false);
+				}
+
+				@Override
+				public void windowOpened(final WindowEvent e) {
+					mainFrame.setEditActionsDialogOpen(true);
+				}
+			});
 			editComponentDialog.setVisible(true);
 		}
 

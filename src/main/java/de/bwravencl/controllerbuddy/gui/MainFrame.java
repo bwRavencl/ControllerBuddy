@@ -668,6 +668,9 @@ public final class MainFrame extends JFrame {
 	@SuppressWarnings({ "serial", "RedundantSuppression" })
 	private @Nullable DocumentBuilder documentBuilder;
 
+	/// Whether an [EditActionsDialog] is currently open.
+	private boolean editActionsDialogOpen;
+
 	/// Whether a system tray is available on the current platform.
 	private boolean hasSystemTray = IS_WAYLAND_TOOLKIT || SystemTray.isSupported();
 
@@ -2744,7 +2747,7 @@ public final class MainFrame extends JFrame {
 	/// @param commandLine the parsed command line to process
 	/// @param initialLaunch `true` if this is the first invocation at startup
 	private void handleRemainingCommandLine(final CommandLine commandLine, final boolean initialLaunch) {
-		if ((initialLaunch || (isVisible() && getExtendedState() != ICONIFIED))) {
+		if (!editActionsDialogOpen && (initialLaunch || (isVisible() && getExtendedState() != ICONIFIED))) {
 			final var hasTrayOption = commandLine.hasOption(Main.OPTION_TRAY);
 
 			var visible = !hasTrayOption || isModalDialogShowing();
@@ -2762,29 +2765,33 @@ public final class MainFrame extends JFrame {
 			}
 		}
 
-		if (handleNetworkCommandLineOptions(commandLine)) {
-			final var autostartOptionValue = commandLine.getOptionValue(Main.OPTION_AUTOSTART);
-			if (autostartOptionValue != null) {
-				if ((Main.IS_WINDOWS || Main.IS_LINUX)
-						&& Main.OPTION_AUTOSTART_VALUE_LOCAL.equals(autostartOptionValue)) {
-					startLocal();
-				} else if ((Main.IS_WINDOWS || Main.IS_LINUX)
-						&& Main.OPTION_AUTOSTART_VALUE_CLIENT.equals(autostartOptionValue)) {
-					autostartIfConnectionSettingsValid(true, this::startClient);
-				} else if (Main.OPTION_AUTOSTART_VALUE_SERVER.equals(autostartOptionValue)) {
-					autostartIfConnectionSettingsValid(false, this::startServer);
-				} else {
-					GuiUtils.showMessageDialog(this, this,
-							MessageFormat.format(
-									Main.strings
-											.getString("INVALID_VALUE_FOR_COMMAND_LINE_OPTION_AUTOSTART_DIALOG_TEXT"),
-									Main.OPTION_AUTOSTART, autostartOptionValue,
-									Main.IS_WINDOWS || Main.IS_LINUX
-											? Main.strings.getString("LOCAL_FEEDER_OR_CLIENT_OR_SERVER")
-											: Main.strings.getString("SERVER")),
-							Main.strings.getString("ERROR_DIALOG_TITLE"), JOptionPane.ERROR_MESSAGE, true);
-				}
-			}
+		if (!handleNetworkCommandLineOptions(commandLine)) {
+			return;
+		}
+
+		if (editActionsDialogOpen) {
+			return;
+		}
+
+		final var autostartOptionValue = commandLine.getOptionValue(Main.OPTION_AUTOSTART);
+		if (autostartOptionValue == null) {
+			return;
+		}
+
+		if ((Main.IS_WINDOWS || Main.IS_LINUX) && Main.OPTION_AUTOSTART_VALUE_LOCAL.equals(autostartOptionValue)) {
+			startLocal();
+		} else if ((Main.IS_WINDOWS || Main.IS_LINUX)
+				&& Main.OPTION_AUTOSTART_VALUE_CLIENT.equals(autostartOptionValue)) {
+			autostartIfConnectionSettingsValid(true, this::startClient);
+		} else if (Main.OPTION_AUTOSTART_VALUE_SERVER.equals(autostartOptionValue)) {
+			autostartIfConnectionSettingsValid(false, this::startServer);
+		} else {
+			GuiUtils.showMessageDialog(this, this, MessageFormat.format(
+					Main.strings.getString("INVALID_VALUE_FOR_COMMAND_LINE_OPTION_AUTOSTART_DIALOG_TEXT"),
+					Main.OPTION_AUTOSTART, autostartOptionValue,
+					Main.IS_WINDOWS || Main.IS_LINUX ? Main.strings.getString("LOCAL_FEEDER_OR_CLIENT_OR_SERVER")
+							: Main.strings.getString("SERVER")),
+					Main.strings.getString("ERROR_DIALOG_TITLE"), JOptionPane.ERROR_MESSAGE, true);
 		}
 
 		final var saveOptionValue = commandLine.getOptionValue(Main.OPTION_SAVE);
@@ -3383,7 +3390,7 @@ public final class MainFrame extends JFrame {
 						updateGameControllerMappingsFromFile(gameControllerDbPath);
 					}
 
-					if (cmdProfilePath != null && handleUnsavedChanges()) {
+					if (!editActionsDialogOpen && cmdProfilePath != null && handleUnsavedChanges()) {
 						loadProfile(new File(cmdProfilePath), false, true, commandLine, false);
 					} else {
 						handleRemainingCommandLine(commandLine, false);
@@ -3957,6 +3964,13 @@ public final class MainFrame extends JFrame {
 	/// @param action the action to place on the clipboard, or `null` to clear it
 	void setClipboardAction(final IAction<?> action) {
 		clipboardAction = action;
+	}
+
+	/// Sets the flag indicating whether an [EditActionsDialog] is currently open.
+	///
+	/// @param open `true` if the edit actions dialog is open, `false`
+	void setEditActionsDialogOpen(final boolean open) {
+		editActionsDialogOpen = open;
 	}
 
 	/// Sets the visibility of the on-screen keyboard if a local or server run mode

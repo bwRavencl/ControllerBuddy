@@ -368,6 +368,8 @@ public final class EditActionsDialog extends JDialog {
 
 		input = Objects.requireNonNull(mainFrame.getInput(), "Field input must not be null");
 
+		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
 		try {
 			unsavedProfile = (Profile) input.getProfile().clone();
 		} catch (final CloneNotSupportedException e) {
