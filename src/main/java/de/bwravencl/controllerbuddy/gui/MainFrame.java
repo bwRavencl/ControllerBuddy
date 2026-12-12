@@ -2765,33 +2765,29 @@ public final class MainFrame extends JFrame {
 			}
 		}
 
-		if (!handleNetworkCommandLineOptions(commandLine)) {
-			return;
-		}
-
-		if (editActionsDialogOpen) {
-			return;
-		}
-
-		final var autostartOptionValue = commandLine.getOptionValue(Main.OPTION_AUTOSTART);
-		if (autostartOptionValue == null) {
-			return;
-		}
-
-		if ((Main.IS_WINDOWS || Main.IS_LINUX) && Main.OPTION_AUTOSTART_VALUE_LOCAL.equals(autostartOptionValue)) {
-			startLocal();
-		} else if ((Main.IS_WINDOWS || Main.IS_LINUX)
-				&& Main.OPTION_AUTOSTART_VALUE_CLIENT.equals(autostartOptionValue)) {
-			autostartIfConnectionSettingsValid(true, this::startClient);
-		} else if (Main.OPTION_AUTOSTART_VALUE_SERVER.equals(autostartOptionValue)) {
-			autostartIfConnectionSettingsValid(false, this::startServer);
-		} else {
-			GuiUtils.showMessageDialog(this, this, MessageFormat.format(
-					Main.strings.getString("INVALID_VALUE_FOR_COMMAND_LINE_OPTION_AUTOSTART_DIALOG_TEXT"),
-					Main.OPTION_AUTOSTART, autostartOptionValue,
-					Main.IS_WINDOWS || Main.IS_LINUX ? Main.strings.getString("LOCAL_FEEDER_OR_CLIENT_OR_SERVER")
-							: Main.strings.getString("SERVER")),
-					Main.strings.getString("ERROR_DIALOG_TITLE"), JOptionPane.ERROR_MESSAGE, true);
+		if (handleNetworkCommandLineOptions(commandLine) && !editActionsDialogOpen) {
+			final var autostartOptionValue = commandLine.getOptionValue(Main.OPTION_AUTOSTART);
+			if (autostartOptionValue != null) {
+				if ((Main.IS_WINDOWS || Main.IS_LINUX)
+						&& Main.OPTION_AUTOSTART_VALUE_LOCAL.equals(autostartOptionValue)) {
+					startLocal();
+				} else if ((Main.IS_WINDOWS || Main.IS_LINUX)
+						&& Main.OPTION_AUTOSTART_VALUE_CLIENT.equals(autostartOptionValue)) {
+					autostartIfConnectionSettingsValid(true, this::startClient);
+				} else if (Main.OPTION_AUTOSTART_VALUE_SERVER.equals(autostartOptionValue)) {
+					autostartIfConnectionSettingsValid(false, this::startServer);
+				} else {
+					GuiUtils.showMessageDialog(this, this,
+							MessageFormat.format(
+									Main.strings
+											.getString("INVALID_VALUE_FOR_COMMAND_LINE_OPTION_AUTOSTART_DIALOG_TEXT"),
+									Main.OPTION_AUTOSTART, autostartOptionValue,
+									Main.IS_WINDOWS || Main.IS_LINUX
+											? Main.strings.getString("LOCAL_FEEDER_OR_CLIENT_OR_SERVER")
+											: Main.strings.getString("SERVER")),
+							Main.strings.getString("ERROR_DIALOG_TITLE"), JOptionPane.ERROR_MESSAGE, true);
+				}
+			}
 		}
 
 		final var saveOptionValue = commandLine.getOptionValue(Main.OPTION_SAVE);
