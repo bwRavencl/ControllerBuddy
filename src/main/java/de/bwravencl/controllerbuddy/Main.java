@@ -351,7 +351,7 @@ public final class Main {
 	///
 	/// @return `true` if native Wayland support should be used
 	public static boolean isWaylandSupport() {
-		return preferences.getBoolean(PREFERENCES_WAYLAND_SUPPORT, false);
+		return preferences.getBoolean(PREFERENCES_WAYLAND_SUPPORT, true);
 	}
 
 	/// Application entry point. Parses command-line arguments, enforces

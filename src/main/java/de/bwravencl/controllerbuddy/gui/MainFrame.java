@@ -1315,15 +1315,6 @@ public final class MainFrame extends JFrame {
 				showRestartRequiredDialog();
 			});
 			vulkanHardwareAccelerationPanel.add(vulkanHardwareAccelerationCheckBox);
-
-			final var renderingSettingsHintPanel = new JPanel(
-					new FlowLayout(FlowLayout.RIGHT, DEFAULT_HGAP, DEFAULT_VGAP));
-			renderingSettingsPanel.add(renderingSettingsHintPanel);
-
-			final var renderingSettingsHintLabel = new JLabel(Main.strings.getString("RENDERING_SETTINGS_HINT"));
-			final var italicLabelFont = renderingSettingsHintLabel.getFont().deriveFont(Font.ITALIC);
-			renderingSettingsHintLabel.setFont(italicLabelFont);
-			renderingSettingsHintPanel.add(renderingSettingsHintLabel);
 		}
 
 		final var appearanceSettingsPanel = new JPanel();
