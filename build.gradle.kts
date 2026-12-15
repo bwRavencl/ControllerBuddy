@@ -319,12 +319,12 @@ spotless {
 
   format("onlyNewline") {
     target(
-        "LICENSE",
-        "spotbugs-baseline.xml",
-        "spotless.importorder",
         "**/*.gitignore",
         "**/*.md",
         "**/*.txt",
+        "LICENSE",
+        "spotbugs-baseline.xml",
+        "spotless.importorder",
     )
     targetExclude(removeProjectDirPrefix(gamecontrollerdbResFile), sdlGameControllerDBExclusion)
     endWithNewline()
