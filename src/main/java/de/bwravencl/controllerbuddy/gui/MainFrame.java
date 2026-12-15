@@ -1991,7 +1991,9 @@ public final class MainFrame extends JFrame {
 		}
 		logSdlError("Could not open URL " + url);
 
-		showPleaseVisitDialog(parentComponent, uri);
+		GuiUtils.showMessageDialog(null, parentComponent,
+				MessageFormat.format(Main.strings.getString("PLEASE_VISIT_DIALOG_TEXT"), uri),
+				Main.strings.getString("INFORMATION_DIALOG_TITLE"), JOptionPane.INFORMATION_MESSAGE, false);
 	}
 
 	/// Opens a page on the ControllerBuddy website in the system's default browser.
@@ -2008,17 +2010,6 @@ public final class MainFrame extends JFrame {
 		} catch (final URISyntaxException e) {
 			throw new RuntimeException(e);
 		}
-	}
-
-	/// Shows an informational dialog prompting the user to manually visit the given
-	/// URI.
-	///
-	/// @param parentComponent the parent component for the dialog, may be `null`
-	/// @param uri the URI to display in the dialog message
-	private static void showPleaseVisitDialog(final @Nullable Component parentComponent, final URI uri) {
-		GuiUtils.showMessageDialog(null, parentComponent,
-				MessageFormat.format(Main.strings.getString("PLEASE_VISIT_DIALOG_TEXT"), uri),
-				Main.strings.getString("INFORMATION_DIALOG_TITLE"), JOptionPane.INFORMATION_MESSAGE, false);
 	}
 
 	/// Starts a network run mode on autostart if the stored connection settings are
