@@ -1985,9 +1985,11 @@ public final class MainFrame extends JFrame {
 			}
 		}
 
-		if (SDLMisc.SDL_OpenURL(uri.toString())) {
+		final var url = uri.toString();
+		if (SDLMisc.SDL_OpenURL(url)) {
 			return;
 		}
+		logSdlError("Could not open URL " + url);
 
 		showPleaseVisitDialog(parentComponent, uri);
 	}
