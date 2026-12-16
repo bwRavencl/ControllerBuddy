@@ -3,23 +3,38 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
   "mounts": [
-    "source=${localEnv:XDG_RUNTIME_DIR}/${localEnv:WAYLAND_DISPLAY},target=/tmp/${localEnv:WAYLAND_DISPLAY},type=bind,consistency=cached",
     "source=gradle-cache-${devcontainerId},target=/home/vscode/.gradle,type=volume"
   ],
   "containerEnv": {
     "CONTROLLER_BUDDY_PROFILES_DIR": "/workspaces/ControllerBuddy-Profiles",
-    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
-    "XDG_RUNTIME_DIR": "/tmp"
+    "VNC_RESOLUTION": "1920x1080"
+  },
+  "appPort": [
+    "127.0.0.1:5901:5901",
+    "127.0.0.1:6080:6080"
+  ],
+  "forwardPorts": [
+    5901,
+    6080
+  ],
+  "portsAttributes": {
+    "5901": {
+      "label": "VNC Server",
+      "onAutoForward": "silent"
+    },
+    "6080": {
+      "label": "noVNC"
+    }
   },
   "runArgs": [
-    "--device=/dev/input:/dev/input",
-    "--device=/dev/uinput:/dev/uinput",
-    "--security-opt=label=disable",
-    "--security-opt=no-new-privileges"
+    "--security-opt=label=disable"
   ],
   "remoteUser": "vscode",
-  "postCreateCommand":  "git submodule update --init",
+  "postCreateCommand": "git submodule update --init",
   "customizations": {
     "jetbrains": {
       "plugins": [

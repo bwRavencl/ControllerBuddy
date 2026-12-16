@@ -26,3 +26,19 @@ updates:
           - "*"
     commit-message:
       prefix: chore
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      devcontainers:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore

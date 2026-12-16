@@ -238,20 +238,20 @@ flowchart LR
 
 | Parameter             | Arguments               | Description                                                                                                | Available for scripting |
 |-----------------------|-------------------------|------------------------------------------------------------------------------------------------------------|:-----------------------:|
-| `-autostart`          | local / client / server | starts the specified mode of operation after launch                                                        |           yes           |
-| `-export`             | file destination        | exports a visualization of the current profile to the specified path                                       |           yes           |
-| `-gamecontrollerdb`   | file source             | adds the SDL controller mappings from the specified [file](https://github.com/mdqinc/SDL_GameControllerDB) |           yes           |
-| `-help`               |                         | prints the help and exits                                                                                  |           no            |
-| `-host`               | hostname / IP address   | sets the host address for outgoing network connections                                                     |           yes           |
-| `-password`           | password                | sets the password for all network connections                                                              |           yes           |
-| `-port`               | port number             | sets the server port for all network connections                                                           |           yes           |
-| `-profile`            | file source             | loads the specified profile after launch                                                                   |           yes           |
-| `-quit`               |                         | quits the application                                                                                      |           yes           |
-| `-save`               | file destination        | saves the current profile to the specified path                                                            |           yes           |
-| `-skipMessageDialogs` |                         | skips all message dialogs                                                                                  |           no            |
-| `-timeout`            | timeout in milliseconds | sets the timeout in milliseconds for all network connections                                               |           yes           |
-| `-tray`               |                         | launches the application to the system tray                                                                |           yes           |
-| `-version`            |                         | prints the version information and exits                                                                   |           no            |
+| `-autostart`          | local / client / server | starts the specified mode of operation after launch                                                        |           ✅            |
+| `-export`             | file destination        | exports a visualization of the current profile to the specified path                                       |           ✅            |
+| `-gamecontrollerdb`   | file source             | adds the SDL controller mappings from the specified [file](https://github.com/mdqinc/SDL_GameControllerDB) |           ✅            |
+| `-help`               |                         | prints the help and exits                                                                                  |           ❌            |
+| `-host`               | hostname / IP address   | sets the host address for outgoing network connections                                                     |           ✅            |
+| `-password`           | password                | sets the password for all network connections                                                              |           ✅            |
+| `-port`               | port number             | sets the server port for all network connections                                                           |           ✅            |
+| `-profile`            | file source             | loads the specified profile after launch                                                                   |           ✅            |
+| `-quit`               |                         | quits the application                                                                                      |           ✅            |
+| `-save`               | file destination        | saves the current profile to the specified path                                                            |           ✅            |
+| `-skipMessageDialogs` |                         | skips all message dialogs                                                                                  |           ❌            |
+| `-timeout`            | timeout in milliseconds | sets the timeout in milliseconds for all network connections                                               |           ✅            |
+| `-tray`               |                         | launches the application to the system tray                                                                |           ✅            |
+| `-version`            |                         | prints the version information and exits                                                                   |           ❌            |
 
 If ControllerBuddy is already running, launching a **second instance** with any of the above parameters marked as *available for scripting* **will forward the specified action to the first instance** and then exit immediately.
 
@@ -301,25 +301,50 @@ ControllerBuddy uses the Gradle build system, the following Gradle tasks are sup
 | Create a TGZ-compressed jpackage image     | `gradlew distTar`            |
 | Delete build directory and generated files | `gradlew clean`              |
 
-### 📦 Development Container
+### 📦 Development Containers
 
-A [dev container](https://containers.dev) configuration is available in `.devcontainer/`, preconfigured with Wayland display forwarding and `/dev/input` + `/dev/uinput` device passthrough.
+The project includes three different [dev container](https://containers.dev) configurations:
+
+| Configuration | Path                                            | Supported Host OS | Display                                                          | Device Passthrough |
+|---------------|-------------------------------------------------|-------------------|------------------------------------------------------------------|:------------------:|
+| Default       | `.devcontainer/devcontainer.json`               | All               | Fluxbox + noVNC @ [http://localhost:6080](http://localhost:6080) |         ❌         |
+| Linux VNC     | `.devcontainer/linux-vnc/devcontainer.json`     | Linux             | Fluxbox + noVNC @ [http://localhost:6080](http://localhost:6080) |         ✅         |
+| Linux Wayland | `.devcontainer/linux-wayland/devcontainer.json` | Linux (Wayland)   | Forwarded host Wayland display                                   |         ✅         |
 
 > [!IMPORTANT]
-> This setup only supports Linux hosts running a Wayland compositor.
-> Ensure the `uinput` kernel module is loaded and your host user has access to `/dev/uinput`.
+> To allow device passthrough, ensure the `uinput` kernel module is loaded and your host user has access to `/dev/input` and `/dev/uinput`.
+
+To use the containers with the [dev container CLI](https://github.com/devcontainers/cli), follow these steps:
 
 1. Create and start the container:
 
     ```sh
+    # Default
     devcontainer up \
-        --mount "type=bind,source=\$(realpath ../ControllerBuddy-Profiles),target=/workspaces/ControllerBuddy-Profiles"
+        --mount "type=bind,source=$(realpath ../ControllerBuddy-Profiles),target=/workspaces/ControllerBuddy-Profiles"
+
+    # Linux VNC
+    devcontainer up \
+        --config .devcontainer/linux-vnc/devcontainer.json \
+        --mount "type=bind,source=$(realpath ../ControllerBuddy-Profiles),target=/workspaces/ControllerBuddy-Profiles"
+
+    # Linux Wayland
+    devcontainer up \
+        --config .devcontainer/linux-wayland/devcontainer.json \
+        --mount "type=bind,source=$(realpath ../ControllerBuddy-Profiles),target=/workspaces/ControllerBuddy-Profiles"
     ```
 
 2. Build and launch ControllerBuddy inside the container:
 
     ```sh
+    # Default
     devcontainer exec ./gradlew run
+
+    # Linux VNC
+    devcontainer exec --config .devcontainer/linux-vnc/devcontainer.json ./gradlew run
+
+    # Linux Wayland
+    devcontainer exec --config .devcontainer/linux-wayland/devcontainer.json ./gradlew run
     ```
 
 > [!IMPORTANT]
