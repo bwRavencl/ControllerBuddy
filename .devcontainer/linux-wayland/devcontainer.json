@@ -19,7 +19,6 @@
     "--security-opt=label=disable",
     "--security-opt=no-new-privileges"
   ],
-  "remoteUser": "vscode",
   "postCreateCommand": "git submodule update --init",
   "customizations": {
     "jetbrains": {
@@ -28,5 +27,6 @@
         "com.facebook.ktfmt_idea_plugin"
       ]
     }
-  }
+  },
+  "remoteUser": "vscode"
 }
