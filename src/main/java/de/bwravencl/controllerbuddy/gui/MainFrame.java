@@ -2889,7 +2889,7 @@ public final class MainFrame extends JFrame {
 			currentModePanel.add(currentModeLabel);
 			currentModePanel.add(Box.createHorizontalGlue());
 
-			setOverlayMode(profile.getActiveMode());
+			onActiveModeChanged(profile.getActiveMode());
 		}
 
 		if (!virtualAxisToOverlayAxisMap.isEmpty()) {
@@ -3414,6 +3414,34 @@ public final class MainFrame extends JFrame {
 		updateOverlayPanel();
 		updateProfileSettingsPanel();
 		setStatusBarText(Main.strings.getString("STATUS_READY"));
+	}
+
+	/// Handles a change of the currently active mode.
+	///
+	/// Updates the overlay label and visualization combo box to reflect the new
+	/// active mode.
+	///
+	/// @param mode the new active mode
+	public void onActiveModeChanged(final Mode mode) {
+		GuiUtils.invokeOnEventDispatchThreadIfRequired(() -> {
+			if (overlayFrame != null && currentModePanel != null && currentModeLabel != null) {
+				currentModeLabel.setText(mode.getDescription());
+
+				final var modeLabelWidth = calculateCurrentModeLabelWidth(mode);
+				currentModeLabel
+						.setMinimumSize(new Dimension(modeLabelWidth, currentModeLabel.getMinimumSize().height));
+
+				final var overlayFrameContentPane = overlayFrame.getContentPane();
+				overlayFrameContentPane.validate();
+				final var currentModePanelBounds = currentModePanel.getBounds();
+				overlayFrameContentPane.repaint(currentModePanelBounds.x, currentModePanelBounds.y,
+						currentModePanelBounds.width, currentModePanelBounds.height);
+			}
+
+			if (svgPanel != null && modeComboBox != null) {
+				modeComboBox.setSelectedItem(mode);
+			}
+		});
 	}
 
 	/// Handles a change in the set of connected controllers.
@@ -3965,28 +3993,6 @@ public final class MainFrame extends JFrame {
 				repaintOnScreenKeyboardAndOverlay();
 			});
 		}
-	}
-
-	/// Updates the overlay to display the given mode label.
-	///
-	/// @param mode the mode to display in the overlay
-	public void setOverlayMode(final Mode mode) {
-		GuiUtils.invokeOnEventDispatchThreadIfRequired(() -> {
-			if (overlayFrame == null || currentModePanel == null || currentModeLabel == null) {
-				return;
-			}
-
-			currentModeLabel.setText(mode.getDescription());
-
-			final var modeLabelWidth = calculateCurrentModeLabelWidth(mode);
-			currentModeLabel.setMinimumSize(new Dimension(modeLabelWidth, currentModeLabel.getMinimumSize().height));
-
-			final var overlayFrameContentPane = overlayFrame.getContentPane();
-			overlayFrameContentPane.validate();
-			final var currentModePanelBounds = currentModePanel.getBounds();
-			overlayFrameContentPane.repaint(currentModePanelBounds.x, currentModePanelBounds.y,
-					currentModePanelBounds.width, currentModePanelBounds.height);
-		});
 	}
 
 	/// Sets the selected controller, updates the stored preference for the last

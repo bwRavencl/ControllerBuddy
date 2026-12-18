@@ -216,7 +216,7 @@ public final class Profile implements Cloneable {
 		}
 
 		activeModeIndex = index;
-		input.getMain().setOverlayMode(newMode);
+		input.getMain().onActiveModeChanged(newMode);
 	}
 
 	/// Sets the active mode to the specified mode instance.
