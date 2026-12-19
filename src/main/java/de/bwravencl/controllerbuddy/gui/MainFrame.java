@@ -1008,6 +1008,9 @@ public final class MainFrame extends JFrame {
 					visualizationPanel.add(svgPanel, BorderLayout.CENTER);
 
 					updateVisualizationPanel();
+					if (input != null && modeComboBox != null) {
+						modeComboBox.setSelectedItem(input.getProfile().getActiveMode());
+					}
 				}
 			} else if (svgPanel != null) {
 				visualizationPanel.remove(svgPanel);
