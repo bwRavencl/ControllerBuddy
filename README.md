@@ -271,6 +271,7 @@ ControllerBuddy makes use of these awesome software technologies and libraries:
 | **Code Quality**     | [CleanThat](https://github.com/solven-eu/cleanthat), [Error Prone](https://errorprone.info), [JSpecify](https://jspecify.dev), [NullAway](https://github.com/uber/nullaway), [SpotBugs](https://spotbugs.github.io)                                    |
 | **Code Formatting**  | [Eclipse JDT](https://projects.eclipse.org/projects/eclipse.jdt), [Eclipse WTP](https://projects.eclipse.org/projects/webtools), [ktfmt](https://kotlin.github.io/ktfmt), [Spotless](https://github.com/diffplug/spotless)                             |
 | **Testing**          | [JaCoCo](https://www.jacoco.org/jacoco), [JUnit](https://junit.org), [Mockito](https://mockito.org)                                                                                                                                                    |
+| **IDE**              | [IntelliJ IDEA](https://www.jetbrains.com/idea)                                                                                                                                                                                                        |
 
 ## 🛠️ Development
 
