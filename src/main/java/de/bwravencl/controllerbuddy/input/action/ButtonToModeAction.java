@@ -157,7 +157,6 @@ public final class ButtonToModeAction implements IButtonToDelayableAction, IRese
 	/// @param profile the active profile
 	private void deactivateMode(final Input input, final Profile profile) {
 		for (;;) {
-			// noinspection DataFlowIssue
 			final var topmostModeAction = BUTTON_TO_MODE_ACTION_STACK.peek();
 			if (topmostModeAction == this) {
 				break;
@@ -173,7 +172,6 @@ public final class ButtonToModeAction implements IButtonToDelayableAction, IRese
 		BUTTON_TO_MODE_ACTION_STACK.pop();
 
 		final Mode previousMode;
-		// noinspection DataFlowIssue
 		final var previousButtonToModeAction = BUTTON_TO_MODE_ACTION_STACK.peek();
 		if (previousButtonToModeAction != null) {
 			previousMode = previousButtonToModeAction.getMode(input);
