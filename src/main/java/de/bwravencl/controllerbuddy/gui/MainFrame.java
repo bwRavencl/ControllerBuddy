@@ -5018,7 +5018,7 @@ public final class MainFrame extends JFrame {
 			groupBPrefix = Activation.WHILE_PRESSED.getSymbol();
 			groupCPrefix = Activation.ON_RELEASE.getSymbol();
 		} else {
-			actionGroupA = Stream.of(onPressActions, whilePressedActions, onReleaseActions)
+			actionGroupA = Stream.of(onPressActions, whilePressedActions, onReleaseActions, otherActions)
 					.<IAction<?>>flatMap(Collection::stream).toList();
 			actionGroupB = delayedActions;
 			actionGroupC = List.of();
