@@ -27,6 +27,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Frame;
 import java.awt.GraphicsEnvironment;
 import java.awt.HeadlessException;
@@ -40,6 +41,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -47,6 +49,7 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JEditorPane;
 import javax.swing.JFrame;
@@ -74,6 +77,18 @@ import org.jspecify.annotations.Nullable;
 /// context menus, positioning frames across multiple displays, and showing
 /// message dialogs.
 public final class GuiUtils {
+
+	/// Names of all font families available in the local graphics environment.
+	private static final Set<String> INSTALLED_FONT_FAMILIES = Set
+			.of(GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames());
+
+	/// Font families that are tried in this order when rendering symbols.
+	///
+	/// Apple Color Emoji is first on purpose, to get consistent (colored) symbols
+	/// on macOS. Both spellings of Noto Sans Symbols 2 are listed because the
+	/// family name differs between Linux distributions.
+	private static final List<String> SYMBOL_FONT_CANDIDATES = List.of("Apple Color Emoji", "Apple Symbols",
+			"Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols2", "DejaVu Sans");
 
 	/// Reflective field accessor for the native window handle on Windows.
 	private static final @Nullable Field hwndField;
@@ -129,6 +144,27 @@ public final class GuiUtils {
 		modePanel.add(modeComboBox);
 
 		return modeComboBox;
+	}
+
+	/// Applies a font that can display the component's current text.
+	///
+	/// The first installed family in [SYMBOL_FONT_CANDIDATES] that reports it can
+	/// display the whole text is used, keeping the current font style and size.
+	/// Otherwise, the font remains unchanged.
+	///
+	/// @param component a [JLabel] or [JButton] with its symbol already set as text
+	/// @throws IllegalArgumentException if the component is of an unsupported type
+	static void applySymbolFont(final Component component) {
+		final var symbol = switch (component) {
+		case final JLabel label -> label.getText();
+		case final JButton button -> button.getText();
+		default -> throw new IllegalArgumentException("Unsupported component: " + component.getClass().getName());
+		};
+
+		final var currentFont = component.getFont();
+		SYMBOL_FONT_CANDIDATES.stream().filter(INSTALLED_FONT_FAMILIES::contains)
+				.map(name -> new Font(name, currentFont.getStyle(), currentFont.getSize()))
+				.filter(font -> font.canDisplayUpTo(symbol) == -1).findFirst().ifPresent(component::setFont);
 	}
 
 	/// Displays a [JOptionPane] dialog with the window icon images specified in

@@ -406,6 +406,7 @@ public final class EditActionsDialog extends JDialog {
 	/// @return the created button instance
 	private static JButton addClipboardButton(final JPanel clipboardPanel, final javax.swing.Action action) {
 		final var button = new JButton(action);
+		GuiUtils.applySymbolFont(button);
 		button.setEnabled(false);
 		button.setPreferredSize(MainFrame.squareButtonDimension);
 		button.setMinimumSize(MainFrame.squareButtonDimension);
@@ -1279,6 +1280,7 @@ public final class EditActionsDialog extends JDialog {
 			setOpaque(true);
 
 			iconLabel = new JLabel(icon);
+			GuiUtils.applySymbolFont(iconLabel);
 			iconLabel.setPreferredSize(iconLabelDimension);
 			iconLabel.setMinimumSize(iconLabelDimension);
 			iconLabel.setMaximumSize(iconLabelDimension);

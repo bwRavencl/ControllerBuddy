@@ -1383,6 +1383,7 @@ public final class MainFrame extends JFrame {
 		ledColorPanel.add(ledColorLabel);
 
 		final var ledColorButton = new JButton(new SelectLedColorAction());
+		GuiUtils.applySymbolFont(ledColorButton);
 		ledColorButton.setPreferredSize(squareButtonDimension);
 
 		ledPreviewLabel = new JLabel();
@@ -4674,6 +4675,7 @@ public final class MainFrame extends JFrame {
 			colorLabel.setBorder(BorderFactory.createLineBorder(borderColor));
 
 			final var colorButton = new JButton(new SelectIndicatorColorAction(virtualAxis));
+			GuiUtils.applySymbolFont(colorButton);
 			colorButton.setPreferredSize(squareButtonDimension);
 			colorButton.setEnabled(enabled);
 			colorPanel.add(colorButton);
