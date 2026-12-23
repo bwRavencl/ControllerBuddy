@@ -364,7 +364,7 @@ public final class MainFrame extends JFrame {
 	private static final int SETTINGS_LABEL_DIMENSION_HEIGHT = 15;
 
 	/// SVG path fill color used when the dark theme is active.
-	private static final String SVG_DARK_THEME_PATH_COLOR = "#aaa";
+	private static final String SVG_DARK_THEME_PATH_COLOR = "#ddd";
 
 	/// SVG text fill color used when the dark theme is active.
 	private static final String SVG_DARK_THEME_TEXT_COLOR = "#ffffff";
