@@ -5188,6 +5188,7 @@ public final class MainFrame extends JFrame {
 		statusPanelPopupMenu.updateUI();
 		toggleDonateCheckBoxMenuItem.updateUI();
 
+		updateOverlayPanel();
 		updateVisualizationPanel();
 	}
 
