@@ -891,7 +891,10 @@ public final class MainFrame extends JFrame {
 			public void windowDeiconified(final WindowEvent e) {
 				super.windowDeiconified(e);
 
-				EventQueue.invokeLater(() -> updateShowTrayEntry());
+				EventQueue.invokeLater(() -> {
+					updateShowTrayEntry();
+					updateVisualizationPanel();
+				});
 			}
 
 			@Override
@@ -1008,9 +1011,6 @@ public final class MainFrame extends JFrame {
 					visualizationPanel.add(svgPanel, BorderLayout.CENTER);
 
 					updateVisualizationPanel();
-					if (input != null && modeComboBox != null) {
-						modeComboBox.setSelectedItem(input.getProfile().getActiveMode());
-					}
 				}
 			} else if (svgPanel != null) {
 				visualizationPanel.remove(svgPanel);
@@ -3442,7 +3442,7 @@ public final class MainFrame extends JFrame {
 						currentModePanelBounds.width, currentModePanelBounds.height);
 			}
 
-			if (svgPanel != null && modeComboBox != null) {
+			if (svgPanel != null && modeComboBox != null && isVisible() && getState() != ICONIFIED) {
 				modeComboBox.setSelectedItem(mode);
 			}
 		});
@@ -4067,6 +4067,10 @@ public final class MainFrame extends JFrame {
 		super.setVisible(b);
 
 		updateShowTrayEntry();
+
+		if (b) {
+			updateVisualizationPanel();
+		}
 	}
 
 	/// Shows a modal dialog containing application name, version, build timestamp,
@@ -5290,7 +5294,8 @@ public final class MainFrame extends JFrame {
 			return;
 		}
 
-		final var modes = input.getProfile().getModes();
+		final var profile = input.getProfile();
+		final var modes = profile.getModes();
 		final var model = new DefaultComboBoxModel<>(modes.toArray(Mode[]::new));
 
 		if (modeComboBox == null) {
@@ -5331,7 +5336,7 @@ public final class MainFrame extends JFrame {
 		}
 
 		modeComboBox.setModel(model);
-		modeComboBox.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
+		modeComboBox.setSelectedItem(profile.getActiveMode());
 
 		svgPanel.setBackground(UIManager.getColor("Panel.background"));
 	}
