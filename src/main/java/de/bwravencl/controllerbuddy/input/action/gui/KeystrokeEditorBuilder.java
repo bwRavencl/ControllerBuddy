@@ -17,9 +17,11 @@
 
 package de.bwravencl.controllerbuddy.input.action.gui;
 
+import com.formdev.flatlaf.ui.FlatLineBorder;
 import de.bwravencl.controllerbuddy.Main;
 import de.bwravencl.controllerbuddy.gui.EditActionsDialog;
 import de.bwravencl.controllerbuddy.gui.GuiUtils;
+import de.bwravencl.controllerbuddy.gui.MainFrame;
 import de.bwravencl.controllerbuddy.input.Keystroke;
 import de.bwravencl.controllerbuddy.input.Scancode;
 import de.bwravencl.controllerbuddy.input.action.IAction;
@@ -29,6 +31,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.io.NotSerializableException;
@@ -185,8 +188,9 @@ public final class KeystrokeEditorBuilder extends EditorBuilder {
 
 		final var listPanel = new JPanel();
 		listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
-		listPanel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(borderColor),
-				BorderFactory.createEmptyBorder(2, 0, 0, 0)));
+		listPanel.setBorder(BorderFactory.createCompoundBorder(
+				new FlatLineBorder(new Insets(0, 0, 0, 0), borderColor, 1, MainFrame.ARC),
+				BorderFactory.createEmptyBorder(2, 4, 2, 4)));
 
 		final var label = new JLabel(Main.strings.getString(labelKey));
 		label.setAlignmentX(Component.CENTER_ALIGNMENT);

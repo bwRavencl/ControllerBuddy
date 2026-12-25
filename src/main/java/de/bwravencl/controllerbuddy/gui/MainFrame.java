@@ -20,6 +20,7 @@ package de.bwravencl.controllerbuddy.gui;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.ui.FlatLineBorder;
 import com.github.weisj.jsvg.parser.LoaderContext;
 import com.github.weisj.jsvg.parser.SVGLoader;
 import com.google.gson.Gson;
@@ -180,6 +181,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JProgressBar;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JSpinner;
 import javax.swing.JSpinner.NumberEditor;
 import javax.swing.JTabbedPane;
@@ -253,6 +255,9 @@ import org.xml.sax.SAXException;
 /// (local, client, server).
 public final class MainFrame extends JFrame {
 
+	/// Arc radius in pixels used for rounded corners of UI components.
+	public static final int ARC = 16;
+
 	/// Default horizontal gap in pixels used for layout spacing.
 	public static final int DEFAULT_HGAP = 10;
 
@@ -301,7 +306,7 @@ public final class MainFrame extends JFrame {
 	private static final String CONTROLLER_SVG_FILENAME = "controller.svg";
 
 	/// Default height in pixels for the main dialog window.
-	private static final int DIALOG_BOUNDS_HEIGHT = 760;
+	private static final int DIALOG_BOUNDS_HEIGHT = 765;
 
 	/// Default width in pixels for the main dialog window.
 	private static final int DIALOG_BOUNDS_WIDTH = 1020;
@@ -320,9 +325,6 @@ public final class MainFrame extends JFrame {
 
 	/// File suffix string derived from the primary HTML extension.
 	private static final String HTML_FILE_SUFFIX = fileSuffix(HTML_FILE_EXTENSIONS[0]);
-
-	/// Border used around items in list panels.
-	private static final Border LIST_ITEM_BORDER = BorderFactory.createEtchedBorder();
 
 	/// Horizontal gap in pixels between lower-bar buttons.
 	private static final int LOWER_BUTTONS_HGAP = DEFAULT_HGAP + 2;
@@ -456,8 +458,13 @@ public final class MainFrame extends JFrame {
 	/// Insets applied to items laid out with `GridBagLayout`.
 	private static final Insets gridBagItemInsets = new Insets(8, DEFAULT_HGAP, 8, DEFAULT_HGAP);
 
+	/// GridBagConstraints used for list items laid out with `GridBagLayout`.
+	private static final GridBagConstraints listItemGridBagConstraints = new GridBagConstraints(0,
+			GridBagConstraints.RELATIVE, 1, 1, 0d, 0d, GridBagConstraints.FIRST_LINE_START,
+			GridBagConstraints.HORIZONTAL, gridBagItemInsets, 0, 0);
+
 	/// Insets applied inside list item borders.
-	private static final Insets listItemInnerInsets = new Insets(4, 4, 4, 4);
+	private static final Insets listItemInnerInsets = new Insets(0, 4, 0, 4);
 
 	private static final Logger logger = Logger.getLogger(MainFrame.class.getName());
 
@@ -513,6 +520,25 @@ public final class MainFrame extends JFrame {
 		} catch (final UnsupportedLookAndFeelException e) {
 			throw new RuntimeException(e);
 		}
+
+		UIManager.put("Button.arc", ARC);
+		UIManager.put("CheckBox.arc", ARC);
+		UIManager.put("ComboBox.borderCornerRadius", ARC);
+		UIManager.put("ComboBox.selectionArc", ARC);
+		UIManager.put("Component.arc", ARC);
+		UIManager.put("List.selectionArc", ARC);
+		UIManager.put("MenuBar.selectionArc", ARC);
+		UIManager.put("MenuItem.selectionArc", ARC);
+		UIManager.put("PopupMenu.borderCornerRadius", ARC);
+		UIManager.put("ScrollBar.thumbArc", ARC);
+		UIManager.put("ScrollBar.trackArc", ARC);
+		UIManager.put("ScrollPane.arc", ARC);
+		UIManager.put("TabbedPane.cardTabArc", ARC);
+		UIManager.put("TabbedPane.tabArc", ARC);
+		UIManager.put("TabbedPane.tabSelectionArc", ARC);
+		UIManager.put("TextComponent.arc", ARC);
+		UIManager.put("ToolTip.borderCornerRadius", ARC);
+		updateTitledBorderColor();
 	}
 
 	/// Panel wrapping the [AssignmentsScrollPane].
@@ -976,6 +1002,7 @@ public final class MainFrame extends JFrame {
 		modesListPanel.setLayout(new GridBagLayout());
 
 		modesScrollPane = new JScrollPane();
+		GuiUtils.removeArc(modesScrollPane);
 		modesPanel.add(modesScrollPane, BorderLayout.CENTER);
 
 		final var newModePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, LOWER_BUTTONS_HGAP, LOWER_BUTTONS_VGAP));
@@ -994,6 +1021,7 @@ public final class MainFrame extends JFrame {
 		indicatorsListPanel = new JPanel(new GridBagLayout());
 
 		indicatorsScrollPane = new JScrollPane();
+		GuiUtils.removeArc(indicatorsScrollPane);
 		overlayPanel.add(indicatorsScrollPane);
 
 		visualizationPanel = new JPanel(new BorderLayout());
@@ -1007,7 +1035,6 @@ public final class MainFrame extends JFrame {
 			if (visualizationPanel.equals(tabbedPane.getSelectedComponent())) {
 				if (svgPanel == null) {
 					svgPanel = new SVGPanel();
-					svgPanel.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED));
 					visualizationPanel.add(svgPanel, BorderLayout.CENTER);
 
 					updateVisualizationPanel();
@@ -1035,12 +1062,16 @@ public final class MainFrame extends JFrame {
 
 		profileSettingsPanel = new LockableSettingsPanel(this);
 		profileSettingsInnerPanel = new JPanel(new GridBagLayout());
-		profileSettingsPanel.add(GuiUtils.wrapComponentInScrollPane(profileSettingsInnerPanel));
+		final var profileSettingsScrollPane = GuiUtils.wrapComponentInScrollPane(profileSettingsInnerPanel);
+		GuiUtils.removeArc(profileSettingsScrollPane);
+		profileSettingsPanel.add(profileSettingsScrollPane);
 		tabbedPane.addTab(Main.strings.getString("PROFILE_SETTINGS_TAB"), profileSettingsPanel);
 
 		globalSettingsPanel = new LockableSettingsPanel(this);
 		final var globalSettingsInnerPanel = new JPanel(new GridBagLayout());
-		globalSettingsPanel.add(GuiUtils.wrapComponentInScrollPane(globalSettingsInnerPanel));
+		final var globalSettingsScrollPane = GuiUtils.wrapComponentInScrollPane(globalSettingsInnerPanel);
+		GuiUtils.removeArc(globalSettingsScrollPane);
+		globalSettingsPanel.add(globalSettingsScrollPane);
 		tabbedPane.addTab(Main.strings.getString("GLOBAL_SETTINGS_TAB"), null, globalSettingsPanel);
 
 		final var constraints = new GridBagConstraints(0, GridBagConstraints.RELATIVE, 1, 1, 0d, 0d,
@@ -1389,7 +1420,8 @@ public final class MainFrame extends JFrame {
 		ledPreviewLabel = new JLabel();
 		final var ledColorButtonHeight = ledColorButton.getPreferredSize().height;
 		ledPreviewLabel.setPreferredSize(new Dimension(ledColorButtonHeight * 3, ledColorButtonHeight));
-		ledPreviewLabel.setBorder(BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")));
+		ledPreviewLabel.setBorder(
+				new FlatLineBorder(new Insets(1, 1, 1, 1), UIManager.getColor("Component.borderColor"), 1, ARC));
 		ledPreviewLabel.setOpaque(true);
 		ledPreviewLabel.setBackground(getLedColor());
 		ledColorPanel.add(ledPreviewLabel);
@@ -2005,6 +2037,15 @@ public final class MainFrame extends JFrame {
 		} catch (final URISyntaxException e) {
 			throw new RuntimeException(e);
 		}
+	}
+
+	/// Sets the titled border to a rounded line in the theme's
+	/// `Separator.foreground` color.
+	///
+	/// This method must be called again after a theme change.
+	private static void updateTitledBorderColor() {
+		UIManager.put("TitledBorder.border",
+				new FlatLineBorder(new Insets(1, 1, 1, 1), UIManager.getColor("Separator.foreground"), 1, ARC));
 	}
 
 	/// Starts a network run mode on autostart if the stored connection settings are
@@ -4468,13 +4509,16 @@ public final class MainFrame extends JFrame {
 
 		final var modes = input.getProfile().getModes();
 		final var numModes = modes.size();
+
 		for (var i = 0; i < numModes; i++) {
 			final var mode = modes.get(i);
 
 			final var modePanel = new JPanel(new GridBagLayout());
-			modePanel.setBorder(LIST_ITEM_BORDER);
-			modesListPanel.add(modePanel, new GridBagConstraints(0, GridBagConstraints.RELATIVE, 1, 1, 0d, 0d,
-					GridBagConstraints.FIRST_LINE_START, GridBagConstraints.HORIZONTAL, gridBagItemInsets, 0, 0));
+
+			modesListPanel.add(modePanel, listItemGridBagConstraints);
+			if (i < numModes - 1) {
+				modesListPanel.add(new JSeparator(), listItemGridBagConstraints);
+			}
 
 			final var modeNoLabel = new JLabel(MessageFormat.format(Main.strings.getString("MODE_LABEL_NO"), i + 1));
 			modeNoLabel.setPreferredSize(mediumSettingsLabelDimension);
@@ -4636,11 +4680,15 @@ public final class MainFrame extends JFrame {
 				OVERLAY_SETTINGS_DESCRIPTION_LABEL_MAX_WIDTH);
 		final var descriptionLabelDimension = new Dimension(descriptionLabelMaxWidth, SETTINGS_LABEL_DIMENSION_HEIGHT);
 
-		EnumSet.allOf(VirtualAxis.class).forEach(virtualAxis -> {
+		for (final var virtualAxesIterator = EnumSet.allOf(VirtualAxis.class).iterator(); virtualAxesIterator
+				.hasNext();) {
+			final var virtualAxis = virtualAxesIterator.next();
 			final var indicatorPanel = new JPanel(new GridBagLayout());
-			indicatorPanel.setBorder(LIST_ITEM_BORDER);
-			indicatorsListPanel.add(indicatorPanel, new GridBagConstraints(0, GridBagConstraints.RELATIVE, 1, 1, 0d, 0d,
-					GridBagConstraints.FIRST_LINE_START, GridBagConstraints.HORIZONTAL, gridBagItemInsets, 0, 0));
+
+			indicatorsListPanel.add(indicatorPanel, listItemGridBagConstraints);
+			if (virtualAxesIterator.hasNext()) {
+				indicatorsListPanel.add(new JSeparator(), listItemGridBagConstraints);
+			}
 
 			final var virtualAxisLabel = new JLabel(
 					MessageFormat.format(Main.strings.getString("AXIS_LABEL"), virtualAxis.toString()));
@@ -4676,7 +4724,7 @@ public final class MainFrame extends JFrame {
 			colorPanel.add(colorLabel);
 
 			colorLabel.setPreferredSize(squareButtonDimension);
-			colorLabel.setBorder(BorderFactory.createLineBorder(borderColor));
+			colorLabel.setBorder(new FlatLineBorder(new Insets(1, 1, 1, 1), borderColor, 1, ARC));
 
 			final var colorButton = new JButton(new SelectIndicatorColorAction(virtualAxis));
 			GuiUtils.applySymbolFont(colorButton);
@@ -4723,7 +4771,7 @@ public final class MainFrame extends JFrame {
 			showCheckBox.setSelected(enabled);
 			indicatorPanel.add(showCheckBox, new GridBagConstraints(6, GridBagConstraints.RELATIVE, 1, 1, 0d, 0d,
 					GridBagConstraints.CENTER, GridBagConstraints.NONE, listItemInnerInsets, 0, 0));
-		});
+		}
 
 		indicatorsListPanel.add(Box.createGlue(), new GridBagConstraints(0, GridBagConstraints.RELATIVE, 1, 1, 1d, 1d,
 				GridBagConstraints.FIRST_LINE_START, GridBagConstraints.NONE, new Insets(0, 0, 0, 0), 0, 0));
@@ -5185,6 +5233,8 @@ public final class MainFrame extends JFrame {
 		} catch (final UnsupportedLookAndFeelException e) {
 			throw new RuntimeException(e);
 		}
+
+		updateTitledBorderColor();
 
 		FlatLaf.updateUI();
 

@@ -95,6 +95,8 @@ final class AssignmentsScrollPane extends JScrollPane {
 	AssignmentsScrollPane(final MainFrame mainFrame) {
 		this.mainFrame = mainFrame;
 
+		GuiUtils.removeArc(this);
+
 		assignmentsPanel.setLayout(new GridBagLayout());
 		assignmentsPanel.setOpaque(false);
 

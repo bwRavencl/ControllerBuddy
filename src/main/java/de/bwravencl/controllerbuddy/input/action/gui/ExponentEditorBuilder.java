@@ -17,7 +17,7 @@
 
 package de.bwravencl.controllerbuddy.input.action.gui;
 
-import com.formdev.flatlaf.ui.FlatRoundBorder;
+import com.formdev.flatlaf.ui.FlatBorder;
 import de.bwravencl.controllerbuddy.gui.EditActionsDialog;
 import de.bwravencl.controllerbuddy.gui.MainFrame;
 import de.bwravencl.controllerbuddy.input.action.IAction;
@@ -117,7 +117,7 @@ public final class ExponentEditorBuilder extends NumberEditorBuilder<Float> {
 			defaultBackground = UIManager.getColor("Button.background");
 			defaultForeground = UIManager.getColor("Button.foreground");
 
-			setBorder(new FlatRoundBorder());
+			setBorder(new FlatBorder());
 			setPreferredSize(new Dimension(48, 48));
 		}
 

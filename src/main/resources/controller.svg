@@ -553,7 +553,7 @@
 	<g id="guideGroup">
 		<g id="guidePath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M374.5 14.9v139.6" />
+				d="M 374.5 14.9 L 374.5 154.5" />
 			<circle cx="374.5" cy="154.5" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="guideText" x="374.5" y="8.9"
@@ -562,7 +562,7 @@
 	<g id="backGroup">
 		<g id="backPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 43.6h263.2V205" />
+				d="M 73.3 43.6 L 320.5 43.6 Q 336.5 43.6 336.5 59.6 L 336.5 205" />
 			<circle cx="336.5" cy="205" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="backText" x="68.7" y="47.2"
@@ -572,7 +572,7 @@
 		<g id="lefttriggerPath" fill="none" stroke="#000"
 			stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 98h167.2" />
+				d="M 73.3 98 L 240.5 98" />
 			<circle cx="240.5" cy="98" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="lefttriggerText" x="68.7"
@@ -582,7 +582,7 @@
 		<g id="leftshoulderPath" fill="none" stroke="#000"
 			stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 132h144.2" />
+				d="M 73.3 132 L 217.5 132" />
 			<circle cx="217.5" cy="132" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="leftshoulderText" x="68.7"
@@ -591,7 +591,7 @@
 	<g id="leftyGroup">
 		<g id="leftyPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 177h191.2v45h-8m8-32h-8" />
+				d="M 73.3 177 L 248.5 177 Q 264.5 177 264.5 193 L 264.5 214 Q 264.5 222 256.5 222 L 256.5 222 M 264.5 190 L 256.5 190" />
 			<circle cx="256.5" cy="190" r="1" stroke-width="2.1" />
 			<circle cx="256.5" cy="222" r="1" stroke-width="2.1" />
 		</g>
@@ -601,7 +601,7 @@
 	<g id="leftstickGroup">
 		<g id="leftstickPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 198h183.2v8" />
+				d="M 73.3 198 L 252.5 198 Q 256.5 198 256.5 202 L 256.5 206" />
 			<circle cx="256.5" cy="206" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="leftstickText" x="68.7" y="201.6"
@@ -610,7 +610,7 @@
 	<g id="leftxGroup">
 		<g id="leftxPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 233h199.2v-27m-32 27v-27" />
+				d="M 73.3 233 L 256.5 233 Q 272.5 233 272.5 217 L 272.5 206 M 240.5 233 L 240.5 206" />
 			<circle cx="240.5" cy="206" r="1" stroke-width="2.1" />
 			<circle cx="272.5" cy="206" r="1" stroke-width="2.1" />
 		</g>
@@ -620,7 +620,7 @@
 	<g id="dpupGroup">
 		<g id="dpupPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 260.5h233.2" />
+				d="M 73.3 260.5 L 306.5 260.5" />
 			<circle cx="306.5" cy="260.5" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="dpupText" x="68.7" y="264.1"
@@ -629,7 +629,7 @@
 	<g id="dpleftGroup">
 		<g id="dpleftPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 282H285" />
+				d="M 73.3 282 L 285 282" />
 			<circle cx="285" cy="282" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="dpleftText" x="68.7" y="285.6"
@@ -638,7 +638,7 @@
 	<g id="dpdownGroup">
 		<g id="dpdownPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 303.5h233.2" />
+				d="M 73.3 303.5 L 306.5 303.5" />
 			<circle cx="306.5" cy="303.5" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="dpdownText" x="68.7" y="307.1"
@@ -647,7 +647,7 @@
 	<g id="dprightGroup">
 		<g id="dprightPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M73.3 352H328v-70" />
+				d="M 73.3 352 L 312 352 Q 328 352 328 336 L 328 282" />
 			<circle cx="328" cy="282" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="dprightText" x="68.7" y="355.6"
@@ -656,7 +656,7 @@
 	<g id="rightyGroup">
 		<g id="rightyPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M675.6 352H434.5v-86h8m-8 32h8" />
+				d="M 675.6 352 L 450.5 352 Q 434.5 352 434.5 336 L 434.5 274 Q 434.5 266 442.5 266 L 442.5 266 M 434.5 298 L 442.5 298" />
 			<circle cx="442.5" cy="266" r="1" stroke-width="2.1" />
 			<circle cx="442.5" cy="298" r="1" stroke-width="2.1" />
 		</g>
@@ -666,7 +666,7 @@
 	<g id="rightstickGroup">
 		<g id="rightstickPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M675.6 290H442.5v-8" />
+				d="M 675.6 290 L 446.5 290 Q 442.5 290 442.5 286 L 442.5 282" />
 			<circle cx="442.5" cy="282" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="rightstickText" x="681.3"
@@ -675,7 +675,7 @@
 	<g id="rightxGroup">
 		<g id="rightxPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M675.6 257H426.5v25m32-25v25" />
+				d="M 675.6 257 L 442.5 257 Q 426.5 257 426.5 273 L 426.5 282 M 458.5 257 L 458.5 282" />
 			<circle cx="426.5" cy="282" r="1" stroke-width="2.1" />
 			<circle cx="458.5" cy="282" r="1" stroke-width="2.1" />
 		</g>
@@ -685,7 +685,7 @@
 	<g id="aGroup">
 		<g id="aPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M504.5 233h171.1" />
+				d="M 504.5 233 L 675.6 233" />
 			<circle cx="504.5" cy="233" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="aText" x="681.3" y="236.6"
@@ -694,7 +694,7 @@
 	<g id="bGroup">
 		<g id="bPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M531.5 206h144.1" />
+				d="M 531.5 206 L 675.6 206" />
 			<circle cx="531.5" cy="206" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="bText" x="681.3" y="209.6"
@@ -703,7 +703,7 @@
 	<g id="yGroup">
 		<g id="yPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M504.5 179h171.1" />
+				d="M 504.5 179 L 675.6 179" />
 			<circle cx="504.5" cy="179" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="yText" x="681.3" y="182.6"
@@ -712,7 +712,7 @@
 	<g id="xGroup">
 		<g id="xPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M675.6 154H465.5v40" />
+				d="M 675.6 154 L 481.5 154 Q 465.5 154 465.5 170 L 465.5 194" />
 			<circle cx="465.5" cy="194" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="xText" x="681.3" y="157.6"
@@ -722,7 +722,7 @@
 		<g id="rightshoulderPath" fill="none" stroke="#000"
 			stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M531.5 132h144.1" />
+				d="M 531.5 132 L 675.6 132" />
 			<circle cx="531.5" cy="132" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="rightshoulderText" x="681.3"
@@ -732,7 +732,7 @@
 		<g id="righttriggerPath" fill="none" stroke="#000"
 			stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M508.5 98h167.1" />
+				d="M 508.5 98 L 675.6 98" />
 			<circle cx="508.5" cy="98" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="righttriggerText" x="681.3"
@@ -741,7 +741,7 @@
 	<g id="startGroup">
 		<g id="startPath" fill="none" stroke="#000" stroke-width="1.25">
 			<path stroke-width="1.5" stroke-linejoin="round"
-				d="M675.6 43.6H412.5V205" />
+				d="M 675.6 43.6 L 428.5 43.6 Q 412.5 43.6 412.5 59.6 L 412.5 205" />
 			<circle cx="412.5" cy="205" r="1" stroke-width="2.1" />
 		</g>
 		<text xml:space="preserve" id="startText" x="681.3" y="47.2"

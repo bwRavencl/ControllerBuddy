@@ -17,6 +17,7 @@
 
 package de.bwravencl.controllerbuddy.gui;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import de.bwravencl.controllerbuddy.Main;
 import de.bwravencl.controllerbuddy.ffi.Kernel32;
 import de.bwravencl.controllerbuddy.ffi.User32;
@@ -51,6 +52,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JEditorPane;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -525,6 +527,14 @@ public final class GuiUtils {
 
 		window.setAlwaysOnTop(false);
 		window.setAlwaysOnTop(true);
+	}
+
+	/// Removes the rounded corners from a component by setting its arc property to
+	/// zero.
+	///
+	/// @param component the component to modify
+	static void removeArc(final JComponent component) {
+		component.putClientProperty(FlatClientProperties.STYLE, "arc: 0");
 	}
 
 	/// Sets the bounds of a component and applies a minimum size of half the given
