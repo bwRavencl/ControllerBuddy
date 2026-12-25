@@ -840,7 +840,7 @@ public final class EditActionsDialog extends JDialog {
 
 					final var propertyNameLabel = new JLabel(propertyTitle);
 					propertyNameLabel.setPreferredSize(new Dimension(155, 15));
-					if (propertyDescriptionLabel != null && !propertyDescriptionLabel.isBlank()) {
+					if (!propertyDescriptionLabel.isBlank()) {
 						propertyNameLabel.setCursor(HELP_CURSOR);
 						propertyNameLabel.addMouseListener(new MouseAdapter() {
 
