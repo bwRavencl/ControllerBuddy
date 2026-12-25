@@ -516,7 +516,7 @@ public final class MainFrame extends JFrame {
 		}
 
 		try {
-			UIManager.setLookAndFeel(new FlatLightLaf());
+			UIManager.setLookAndFeel(getSelectedTheme().lookAndFeel(null));
 		} catch (final UnsupportedLookAndFeelException e) {
 			throw new RuntimeException(e);
 		}
@@ -1913,6 +1913,13 @@ public final class MainFrame extends JFrame {
 		};
 	}
 
+	/// Returns the currently selected UI theme from Main.preferences.
+	///
+	/// @return the selected [Theme]
+	private static Theme getSelectedTheme() {
+		return Theme.fromId(Main.preferences.getInt(Main.PREFERENCES_THEME, Theme.SYSTEM.id));
+	}
+
 	/// Inserts a button tray entry at the end of the given SDL tray menu and wires
 	/// it to the provided Swing action.
 	///
@@ -2624,13 +2631,6 @@ public final class MainFrame extends JFrame {
 	public int getSelectedHotSwappingButtonId() {
 		return Math.clamp(Main.preferences.getInt(Main.PREFERENCES_HOT_SWAPPING_BUTTON, HotSwappingButton.NONE.id),
 				HotSwappingButton.NONE.id, SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
-	}
-
-	/// Returns the currently selected UI theme from Main.preferences.
-	///
-	/// @return the selected [Theme]
-	private Theme getSelectedTheme() {
-		return Theme.fromId(Main.preferences.getInt(Main.PREFERENCES_THEME, Theme.SYSTEM.id));
 	}
 
 	/// Returns the configured network timeout in milliseconds, clamped to the
@@ -5213,20 +5213,11 @@ public final class MainFrame extends JFrame {
 	/// all UI components are updated through `FlatLaf.updateUI` and the
 	/// visualization panel is refreshed.
 	private void updateTheme() {
-		lookAndFeel = switch (getSelectedTheme()) {
-		case SYSTEM -> {
-			if (sdlVideoInitialized) {
-				final var optionalSystemTheme = mainLoop.runSync(SDLVideo::SDL_GetSystemTheme);
-				if (optionalSystemTheme.isPresent() && optionalSystemTheme.get() == SDLVideo.SDL_SYSTEM_THEME_DARK) {
-					yield new FlatDarkLaf();
-				}
-			}
+		lookAndFeel = getSelectedTheme().lookAndFeel(this);
 
-			yield new FlatLightLaf();
+		if (UIManager.getLookAndFeel().getID().equals(lookAndFeel.getID())) {
+			return;
 		}
-		case LIGHT -> new FlatLightLaf();
-		case DARK -> new FlatDarkLaf();
-		};
 
 		try {
 			UIManager.setLookAndFeel(lookAndFeel);
@@ -5460,6 +5451,31 @@ public final class MainFrame extends JFrame {
 		/// @return the matching [Theme] constant, or [#SYSTEM] as default
 		private static Theme fromId(final int id) {
 			return EnumSet.allOf(Theme.class).stream().filter(theme -> theme.id == id).findFirst().orElse(SYSTEM);
+		}
+
+		/// Creates the [FlatLaf] instance for this theme.
+		///
+		/// For [#SYSTEM], the system theme is queried via SDL, with [FlatLightLaf] as
+		/// the default if no [MainFrame] is passed or SDL is not yet initialized.
+		///
+		/// @param mainFrame the main frame instance, or `null`
+		/// @return a new look and feel instance
+		private FlatLaf lookAndFeel(final @Nullable MainFrame mainFrame) {
+			return switch (this) {
+			case SYSTEM -> {
+				if (mainFrame != null && mainFrame.sdlVideoInitialized) {
+					final var optionalSystemTheme = mainFrame.mainLoop.runSync(SDLVideo::SDL_GetSystemTheme);
+					if (optionalSystemTheme.isPresent()
+							&& optionalSystemTheme.get() == SDLVideo.SDL_SYSTEM_THEME_DARK) {
+						yield new FlatDarkLaf();
+					}
+				}
+
+				yield new FlatLightLaf();
+			}
+			case LIGHT -> new FlatLightLaf();
+			case DARK -> new FlatDarkLaf();
+			};
 		}
 
 		@Override
