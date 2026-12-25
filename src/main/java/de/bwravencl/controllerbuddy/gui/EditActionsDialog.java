@@ -848,7 +848,7 @@ public final class EditActionsDialog extends JDialog {
 
 							@Override
 							public void mouseClicked(final MouseEvent e) {
-								updateHelp(propertyIcon + " " + propertyTitle, propertyDescriptionLabel);
+								updateHelp(propertyTitle, propertyDescriptionLabel);
 							}
 
 							@Override
