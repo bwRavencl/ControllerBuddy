@@ -279,20 +279,21 @@ final class AssignmentsScrollPane extends JScrollPane {
 										Transparency.TRANSLUCENT)
 								: new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB_PRE);
 
-						final var ig = image.createGraphics();
+						final var imageGraphics = image.createGraphics();
 						try {
-							ig.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-							ig.scale(scaleX, scaleY);
-							ig.translate(MARGIN - outline.getX(), MARGIN - outline.getY());
+							imageGraphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+									RenderingHints.VALUE_ANTIALIAS_ON);
+							imageGraphics.scale(scaleX, scaleY);
+							imageGraphics.translate(MARGIN - outline.getX(), MARGIN - outline.getY());
 
-							ig.setPaint(controllerTexture);
-							ig.fill(shape);
+							imageGraphics.setPaint(controllerTexture);
+							imageGraphics.fill(shape);
 
-							ig.setStroke(CONTROLLER_STROKE);
-							ig.setColor(dark ? Color.LIGHT_GRAY : Color.BLACK);
-							ig.draw(shape);
+							imageGraphics.setStroke(CONTROLLER_STROKE);
+							imageGraphics.setColor(dark ? Color.LIGHT_GRAY : Color.BLACK);
+							imageGraphics.draw(shape);
 						} finally {
-							ig.dispose();
+							imageGraphics.dispose();
 						}
 
 						if (cachedImage != null) {
