@@ -116,7 +116,6 @@ final class AssignmentsScrollPaneTest {
 
 		@BeforeEach
 		void setUp() throws ReflectiveOperationException {
-			Mockito.when(mockMainFrame.isDarkLookAndFeel()).thenReturn(false);
 			Mockito.when(mockMainFrame.isSwapLeftAndRightSticks()).thenReturn(false);
 			button = createCompoundButton();
 			final var image = new BufferedImage(200, 50, BufferedImage.TYPE_INT_ARGB);

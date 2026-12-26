@@ -713,9 +713,6 @@ public final class MainFrame extends JFrame {
 	/// Display name of the currently loaded profile, or `null` if none is loaded.
 	private @Nullable String loadedProfile = null;
 
-	/// The currently active FlatLaf look-and-feel instance.
-	private FlatLaf lookAndFeel;
-
 	/// Combo box for selecting the active mode within the current profile.
 	private @Nullable JComboBox<Mode> modeComboBox;
 
@@ -3163,8 +3160,7 @@ public final class MainFrame extends JFrame {
 	///
 	/// @return `true` if the look and feel is dark
 	boolean isDarkLookAndFeel() {
-		// noinspection ConstantValue
-		return lookAndFeel != null && lookAndFeel.isDark();
+		return UIManager.getLookAndFeel() instanceof final FlatLaf flatLaf && flatLaf.isDark();
 	}
 
 	/// Returns whether haptic feedback is enabled.
@@ -5213,14 +5209,14 @@ public final class MainFrame extends JFrame {
 	/// all UI components are updated through `FlatLaf.updateUI` and the
 	/// visualization panel is refreshed.
 	private void updateTheme() {
-		lookAndFeel = getSelectedTheme().lookAndFeel(this);
+		final var selectedLookAndFeel = getSelectedTheme().lookAndFeel(this);
 
-		if (UIManager.getLookAndFeel().getID().equals(lookAndFeel.getID())) {
+		if (UIManager.getLookAndFeel().getID().equals(selectedLookAndFeel.getID())) {
 			return;
 		}
 
 		try {
-			UIManager.setLookAndFeel(lookAndFeel);
+			UIManager.setLookAndFeel(selectedLookAndFeel);
 		} catch (final UnsupportedLookAndFeelException e) {
 			throw new RuntimeException(e);
 		}
