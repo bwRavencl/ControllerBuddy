@@ -21,6 +21,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.ui.FlatLineBorder;
+import com.formdev.flatlaf.util.SystemFileChooser;
 import com.github.weisj.jsvg.parser.LoaderContext;
 import com.github.weisj.jsvg.parser.SVGLoader;
 import com.google.gson.Gson;
@@ -81,7 +82,6 @@ import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.HeadlessException;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -199,9 +199,6 @@ import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.HyperlinkEvent.EventType;
-import javax.swing.filechooser.FileFilter;
-import javax.swing.filechooser.FileNameExtensionFilter;
-import javax.swing.filechooser.FileSystemView;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DefaultFormatter;
@@ -5225,7 +5222,6 @@ public final class MainFrame extends JFrame {
 
 		FlatLaf.updateUI();
 
-		profileFileChooser.updateUI();
 		statusPanelPopupMenu.updateUI();
 		toggleDonateCheckBoxMenuItem.updateUI();
 
@@ -5506,10 +5502,7 @@ public final class MainFrame extends JFrame {
 	/// When the user selects an existing file in a save dialog, this class displays
 	/// a confirmation prompt before overriding the built-in approval behavior.
 	/// Concrete subclasses configure the appropriate file filter.
-	private abstract static class AbstractProfileFileChooser extends LargeFileChooser {
-
-		@Serial
-		private static final long serialVersionUID = -4669170626378955605L;
+	private abstract static class AbstractProfileFileChooser extends SystemFileChooser {
 
 		/// Constructs an [AbstractProfileFileChooser] with the given file filter
 		/// applied.
@@ -5517,26 +5510,6 @@ public final class MainFrame extends JFrame {
 		/// @param fileFilter the file filter to restrict the file chooser display
 		private AbstractProfileFileChooser(final FileFilter fileFilter) {
 			setFileFilter(fileFilter);
-		}
-
-		@SuppressWarnings("fallthrough")
-		@Override
-		public final void approveSelection() {
-			final var file = getSelectedFile();
-			if (file.exists() && getDialogType() == SAVE_DIALOG) {
-				final var selectedOption = GuiUtils.showConfirmDialog(null, this,
-						MessageFormat.format(Main.strings.getString("FILE_EXISTS_DIALOG_TEXT"), file.getName()),
-						Main.strings.getString("FILE_EXISTS_DIALOG_TITLE"), JOptionPane.YES_NO_CANCEL_OPTION);
-				switch (selectedOption) {
-				case JOptionPane.CANCEL_OPTION:
-					cancelSelection();
-				case JOptionPane.NO_OPTION, JOptionPane.CLOSED_OPTION:
-					return;
-				default:
-					break;
-				}
-			}
-			super.approveSelection();
 		}
 	}
 
@@ -5546,9 +5519,6 @@ public final class MainFrame extends JFrame {
 	/// name based on the currently open profile file, substituting the profile
 	/// extension with `.html`.
 	private static final class HtmlFileChooser extends AbstractProfileFileChooser {
-
-		@Serial
-		private static final long serialVersionUID = -1707951153902772391L;
 
 		/// Constructs an [HtmlFileChooser] for the given profile file.
 		///
@@ -5605,42 +5575,6 @@ public final class MainFrame extends JFrame {
 					.registerTypeAdapter(Scancode.class, new ScancodeAdapter()).setPrettyPrinting().create();
 
 			return new JsonContext(gson, actionAdapter);
-		}
-	}
-
-	/// File chooser with an enlarged preferred size for better usability.
-	///
-	/// Overrides `setup` to set the preferred dialog size to the standard
-	/// application dialog dimensions.
-	private static class LargeFileChooser extends JFileChooser {
-
-		@Serial
-		private static final long serialVersionUID = -2004524201953374585L;
-
-		/// Constructs a [LargeFileChooser] with the default starting directory.
-		private LargeFileChooser() {
-		}
-
-		/// Constructs a [LargeFileChooser] with the given starting directory.
-		///
-		/// @param currentDirectory the path of the directory to display initially
-		private LargeFileChooser(final String currentDirectory) {
-			super(currentDirectory);
-		}
-
-		@Override
-		protected final JDialog createDialog(final Component parent) throws HeadlessException {
-			final var dialog = super.createDialog(parent);
-			GuiUtils.setWindowIcon(dialog);
-
-			return dialog;
-		}
-
-		@Override
-		protected final void setup(final FileSystemView view) {
-			super.setup(view);
-
-			setPreferredSize(new Dimension(DIALOG_BOUNDS_WIDTH, DIALOG_BOUNDS_HEIGHT));
 		}
 	}
 
@@ -5743,7 +5677,7 @@ public final class MainFrame extends JFrame {
 		public void actionPerformed(final ActionEvent e) {
 			Objects.requireNonNull(vJoyDirectoryLabel, "Field vJoyDirectoryLabel must not be null");
 
-			final var vJoyDirectoryFileChooser = new LargeFileChooser(getVJoyDirectory());
+			final var vJoyDirectoryFileChooser = new SystemFileChooser(getVJoyDirectory());
 			vJoyDirectoryFileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 
 			if (vJoyDirectoryFileChooser.showOpenDialog(MainFrame.this) != JFileChooser.APPROVE_OPTION) {
@@ -6130,9 +6064,6 @@ public final class MainFrame extends JFrame {
 	/// recently opened profile, or the directory specified by the
 	/// `CONTROLLER_BUDDY_PROFILES_DIR` environment variable if set.
 	private final class ProfileFileChooser extends AbstractProfileFileChooser {
-
-		@Serial
-		private static final long serialVersionUID = 5334617634060215768L;
 
 		/// Constructs a [ProfileFileChooser] with the profile file filter applied.
 		///
