@@ -160,7 +160,7 @@ dependencies {
   implementation("com.github.hypfvieh:dbus-java-transport-native-unixsocket:$dbusJavaVersion") {
     exclude(group = "org.slf4j", module = "slf4j-api")
   }
-  implementation("com.github.weisj:jsvg:2.2.0")
+  implementation("com.github.weisj:jsvg:2.2.1")
   implementation("com.google.code.gson:gson:2.15.0")
   implementation("io.github.classgraph:classgraph:6.0.4")
   implementation("org.jspecify:jspecify:1.0.1")
