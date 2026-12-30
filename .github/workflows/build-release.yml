@@ -156,7 +156,7 @@ jobs:
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PRIVATE_KEY_PASSPHRASE }}
       - name: Release
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           name: ControllerBuddy-${{ needs.build.outputs.tag_name }}
           tag_name: ${{ needs.build.outputs.tag_name }}
@@ -181,7 +181,7 @@ jobs:
           fi
       - name: Trigger Flatpak Update Check
         if: steps.release-monitoring.outputs.http_status == '200'
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4
         with:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           repository: bwRavencl/ControllerBuddy-Flatpak
