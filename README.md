@@ -308,8 +308,8 @@ The project includes three different [dev container](https://containers.dev) con
 
 | Configuration | Path                                            | Supported Host OS | Display                                   | Device Passthrough |
 |---------------|-------------------------------------------------|-------------------|-------------------------------------------|:------------------:|
-| Default       | `.devcontainer/devcontainer.json`               | All               | Fluxbox + noVNC @ <http://localhost:6080> |         ❌         |
-| Linux VNC     | `.devcontainer/linux-vnc/devcontainer.json`     | Linux             | Fluxbox + noVNC @ <http://localhost:6080> |         ✅         |
+| Default       | `.devcontainer/devcontainer.json`               | All               | Fluxbox + noVNC @ <http://127.0.0.1:6080> |         ❌         |
+| Linux VNC     | `.devcontainer/linux-vnc/devcontainer.json`     | Linux             | Fluxbox + noVNC @ <http://127.0.0.1:6080> |         ✅         |
 | Linux Wayland | `.devcontainer/linux-wayland/devcontainer.json` | Linux (Wayland)   | Forwarded host Wayland display            |         ✅         |
 
 > [!IMPORTANT]
