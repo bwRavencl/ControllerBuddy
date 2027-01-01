@@ -33,7 +33,7 @@
   "runArgs": [
     "--security-opt=label=disable"
   ],
-  "postCreateCommand": "git submodule update --init",
+  "updateContentCommand": "git submodule update --init",
   "customizations": {
     "jetbrains": {
       "plugins": [

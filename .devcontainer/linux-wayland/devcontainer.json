@@ -19,7 +19,7 @@
     "--security-opt=label=disable",
     "--security-opt=no-new-privileges"
   ],
-  "postCreateCommand": "git submodule update --init",
+  "updateContentCommand": "git submodule update --init",
   "customizations": {
     "jetbrains": {
       "plugins": [
