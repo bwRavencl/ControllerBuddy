@@ -32,6 +32,8 @@ import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.LinearGradientPaint;
+import java.awt.RadialGradientPaint;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Shape;
@@ -57,6 +59,7 @@ import java.text.MessageFormat;
 import java.util.Objects;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
+import javax.swing.Box;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -101,9 +104,9 @@ final class AssignmentsScrollPane extends JScrollPane {
 		assignmentsPanel.setOpaque(false);
 
 		final var constraints = new GridBagConstraints();
-		constraints.insets = new Insets(16, 16, 16, 16);
-		constraints.weightx = 1d;
-		constraints.weighty = 1d;
+		constraints.insets = new Insets(4, 0, 4, 0);
+		constraints.weightx = 2d;
+		constraints.weighty = 0d;
 
 		constraints.gridx = 0;
 		constraints.gridy = 0;
@@ -117,23 +120,21 @@ final class AssignmentsScrollPane extends JScrollPane {
 				.add(createComponentButton(Main.strings.getString("RIGHT_TRIGGER"), new ControllerComponent(mainFrame,
 						ControllerComponentType.AXIS, SDLGamepad.SDL_GAMEPAD_AXIS_RIGHT_TRIGGER)), constraints);
 
+		constraints.insets = new Insets(4, 0, 44, 0);
+
 		constraints.gridx = 0;
 		constraints.gridy = 1;
 		assignmentsPanel
 				.add(createComponentButton(Main.strings.getString("LEFT_SHOULDER"), new ControllerComponent(mainFrame,
 						ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)), constraints);
 
-		constraints.gridx = 2;
-		constraints.gridy = 2;
-		assignmentsPanel
-				.add(createComponentButton(Main.strings.getString("GUIDE_BUTTON"), new ControllerComponent(mainFrame,
-						ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_GUIDE)), constraints);
-
 		constraints.gridx = 4;
 		constraints.gridy = 1;
 		assignmentsPanel
 				.add(createComponentButton(Main.strings.getString("RIGHT_SHOULDER"), new ControllerComponent(mainFrame,
 						ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)), constraints);
+
+		constraints.insets = new Insets(0, 0, 0, 0);
 
 		constraints.gridx = 0;
 		constraints.gridy = 2;
@@ -144,6 +145,12 @@ final class AssignmentsScrollPane extends JScrollPane {
 		assignmentsPanel.add(createComponentButton(Main.strings.getString("BACK_BUTTON"),
 				new ControllerComponent(mainFrame, ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_BACK)),
 				constraints);
+
+		constraints.gridx = 2;
+		constraints.gridy = 2;
+		assignmentsPanel
+				.add(createComponentButton(Main.strings.getString("GUIDE_BUTTON"), new ControllerComponent(mainFrame,
+						ControllerComponentType.BUTTON, SDLGamepad.SDL_GAMEPAD_BUTTON_GUIDE)), constraints);
 
 		constraints.gridx = 3;
 		constraints.gridy = 2;
@@ -188,7 +195,13 @@ final class AssignmentsScrollPane extends JScrollPane {
 			private static final Stroke CONTROLLER_STROKE = new BasicStroke(5f, BasicStroke.CAP_ROUND,
 					BasicStroke.JOIN_ROUND);
 
-			private static final double MARGIN = 1.0;
+			private static final double EDGE_FALLOFF = 54d;
+
+			private static final double MARGIN = 20d;
+
+			private static final double SHADOW_BLUR_RADIUS = 6d;
+
+			private static final double SHADOW_OFFSET = 8d;
 
 			private static final int TEXTURE_TILE_SIZE = 8;
 
@@ -201,27 +214,26 @@ final class AssignmentsScrollPane extends JScrollPane {
 
 			static {
 				controllerPath = new Path2D.Float();
-				controllerPath.moveTo(-0.28, -0.42);
-				controllerPath.quadTo(0.0, -0.3696, 0.28, -0.42);
-				controllerPath.curveTo(0.42, -0.4704, 0.49, -0.42, 0.56, -0.168);
-				controllerPath.curveTo(0.665, 0.168, 0.735, 0.504, 0.665, 0.7056);
-				controllerPath.curveTo(0.63, 0.8736, 0.42, 0.8736, 0.315, 0.672);
-				controllerPath.quadTo(0.0, 0.5544, -0.315, 0.672);
-				controllerPath.curveTo(-0.42, 0.8736, -0.63, 0.8736, -0.665, 0.7056);
-				controllerPath.curveTo(-0.735, 0.504, -0.665, 0.168, -0.56, -0.168);
-				controllerPath.curveTo(-0.49, -0.42, -0.42, -0.4704, -0.28, -0.42);
+				controllerPath.moveTo(0.0, -0.0615);
+				controllerPath.curveTo(0.0938, -0.0615, 0.1411, -0.0665, 0.1962, -0.0815);
+				controllerPath.curveTo(0.2712, -0.1045, 0.4025, -0.1045, 0.4686, -0.0565);
+				controllerPath.curveTo(0.5524, 0.0055, 0.6406, 0.4435, 0.6406, 0.6826);
+				controllerPath.curveTo(0.6406, 0.9026, 0.5821, 0.9926, 0.5061, 0.9726);
+				controllerPath.curveTo(0.43, 0.9526, 0.3716, 0.8026, 0.2867, 0.7235);
+				controllerPath.curveTo(0.2283, 0.6744, 0.1433, 0.6744, 0.0, 0.6744);
+				controllerPath.curveTo(-0.1433, 0.6744, -0.2283, 0.6744, -0.2867, 0.7235);
+				controllerPath.curveTo(-0.3716, 0.8026, -0.43, 0.9526, -0.5061, 0.9726);
+				controllerPath.curveTo(-0.5821, 0.9926, -0.6406, 0.9026, -0.6406, 0.6826);
+				controllerPath.curveTo(-0.6406, 0.4435, -0.5524, 0.0055, -0.4686, -0.0565);
+				controllerPath.curveTo(-0.4025, -0.1045, -0.2712, -0.1045, -0.1962, -0.0815);
+				controllerPath.curveTo(-0.1411, -0.0665, -0.0938, -0.0615, 0.0, -0.0615);
 				controllerPath.closePath();
 
 				final var textureImage = new BufferedImage(TEXTURE_TILE_SIZE, TEXTURE_TILE_SIZE,
 						BufferedImage.TYPE_INT_ARGB);
 				final var g2d = textureImage.createGraphics();
 
-				final var backgroundColor = new Color(MainFrame.LIGHT_BLUE_COLOR.getRed(),
-						MainFrame.LIGHT_BLUE_COLOR.getGreen(), MainFrame.LIGHT_BLUE_COLOR.getBlue(), 128);
-				g2d.setColor(backgroundColor);
-				g2d.fillRect(0, 0, TEXTURE_TILE_SIZE, TEXTURE_TILE_SIZE);
-
-				final var patternColor = new Color(48, 48, 48, 32);
+				final var patternColor = new Color(48, 48, 48, 24);
 				g2d.setColor(patternColor);
 				g2d.drawLine(TEXTURE_TILE_SIZE / 4, TEXTURE_TILE_SIZE / 4,
 						TEXTURE_TILE_SIZE / 2 + TEXTURE_TILE_SIZE / 4, TEXTURE_TILE_SIZE / 2 + TEXTURE_TILE_SIZE / 4);
@@ -249,6 +261,128 @@ final class AssignmentsScrollPane extends JScrollPane {
 			private double originX;
 
 			private double originY;
+
+			private static Color blend(final Color from, final Color to, final float amount, final int alpha) {
+				return new Color(Math.round(from.getRed() + (to.getRed() - from.getRed()) * amount),
+						Math.round(from.getGreen() + (to.getGreen() - from.getGreen()) * amount),
+						Math.round(from.getBlue() + (to.getBlue() - from.getBlue()) * amount), alpha);
+			}
+
+			private static float[] blur(final float[] source, final int width, final int height, final int radius) {
+				final var result = source.clone();
+				final var temp = new float[source.length];
+				for (var pass = 0; pass < 3; pass++) {
+					for (var y = 0; y < height; y++) {
+						blurLine(result, temp, y * width, 1, width, radius);
+					}
+					for (var x = 0; x < width; x++) {
+						blurLine(temp, result, x, width, height, radius);
+					}
+				}
+				return result;
+			}
+
+			private static void blurLine(final float[] source, final float[] target, final int offset, final int stride,
+					final int length, final int radius) {
+				var sum = 0f;
+				for (var i = 0; i < Math.min(radius, length); i++) {
+					sum += source[offset + i * stride];
+				}
+				for (var i = 0; i < length; i++) {
+					if (i + radius < length) {
+						sum += source[offset + (i + radius) * stride];
+					}
+					if (i - radius - 1 >= 0) {
+						sum -= source[offset + (i - radius - 1) * stride];
+					}
+					target[offset + i * stride] = sum / (2 * radius + 1);
+				}
+			}
+
+			private static void fillGlow(final Graphics2D g2d, final Shape shape, final double x, final double y,
+					final double radius, final Color color, final int alpha) {
+				final var bounds = shape.getBounds2D();
+				final var center = new Point2D.Double(bounds.getX() + bounds.getWidth() * x,
+						bounds.getY() + bounds.getHeight() * y);
+				final var transparent = new Color(color.getRed(), color.getGreen(), color.getBlue(), 0);
+
+				g2d.setPaint(new RadialGradientPaint(center, (float) (bounds.getWidth() * radius),
+						new float[] { 0f, 1f }, new Color[] {
+								new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha), transparent }));
+				g2d.fill(shape);
+			}
+
+			private static void paintController(final Graphics2D g2d, final Shape shape, final int width,
+					final int height, final double scale, final boolean dark) {
+				final var bounds = shape.getBounds2D();
+				final var base = MainFrame.LIGHT_BLUE_COLOR;
+
+				g2d.setPaint(new LinearGradientPaint((float) bounds.getCenterX(), (float) bounds.getMinY(),
+						(float) bounds.getCenterX(), (float) bounds.getMaxY(), new float[] { 0f, 0.5f, 1f },
+						new Color[] { blend(base, Color.WHITE, 0.25f, 150), blend(base, Color.BLACK, 0f, 140),
+								blend(base, Color.BLACK, 0.35f, 160) }));
+				g2d.fill(shape);
+
+				g2d.setPaint(controllerTexture);
+				g2d.fill(shape);
+
+				fillGlow(g2d, shape, 0.5, 0.25, 0.45, Color.WHITE, dark ? 40 : 75);
+				for (final var x : new double[] { 0.17, 0.83 }) {
+					fillGlow(g2d, shape, x, 0.75, 0.2, Color.WHITE, dark ? 35 : 60);
+				}
+				fillGlow(g2d, shape, 0.5, 0.9, 0.28, Color.BLACK, 55);
+
+				final var shading = (Graphics2D) g2d.create();
+				try {
+					shading.setTransform(new AffineTransform());
+					final var transform = g2d.getTransform();
+					final var maskImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+					final var g2d1 = maskImage.createGraphics();
+					try {
+						g2d1.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+						g2d1.setTransform(transform);
+						g2d1.setColor(Color.WHITE);
+						g2d1.fill(shape);
+					} finally {
+						g2d1.dispose();
+					}
+
+					final var pixels = maskImage.getRGB(0, 0, width, height, null, 0, width);
+					final var mask = new float[pixels.length];
+					for (var i = 0; i < pixels.length; i++) {
+						mask[i] = (pixels[i] >>> 24) / 255f;
+					}
+
+					final var falloff = blur(mask, width, height, (int) Math.round(EDGE_FALLOFF * scale / 3.0));
+					final var shadow = blur(mask, width, height, (int) Math.round(SHADOW_BLUR_RADIUS * scale));
+					final var shadowOffset = (int) Math.round(SHADOW_OFFSET * scale);
+
+					for (var y = 0; y < height; y++) {
+						for (var x = 0; x < width; x++) {
+							final var i = y * width + x;
+
+							final var edge = 1f - Math.clamp((falloff[i] - 0.5f) * 2f, 0f, 1f);
+							final var edgeAlpha = edge * edge * 0.45f * mask[i];
+
+							final var shadowAlpha = y >= shadowOffset
+									? shadow[i - shadowOffset * width] * (1f - mask[i]) * (dark ? 0.6f : 0.35f)
+									: 0f;
+
+							pixels[i] = Math.round(Math.clamp(edgeAlpha + shadowAlpha, 0f, 1f) * 255f) << 24;
+						}
+					}
+
+					final var result = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+					result.setRGB(0, 0, width, height, pixels, 0, width);
+					shading.drawImage(result, 0, 0, null);
+				} finally {
+					shading.dispose();
+				}
+
+				g2d.setStroke(CONTROLLER_STROKE);
+				g2d.setColor(dark ? Color.LIGHT_GRAY : Color.BLACK);
+				g2d.draw(shape);
+			}
 
 			@Override
 			protected void paintComponent(final Graphics g) {
@@ -288,12 +422,7 @@ final class AssignmentsScrollPane extends JScrollPane {
 							imageGraphics.scale(scaleX, scaleY);
 							imageGraphics.translate(MARGIN - outline.getX(), MARGIN - outline.getY());
 
-							imageGraphics.setPaint(controllerTexture);
-							imageGraphics.fill(shape);
-
-							imageGraphics.setStroke(CONTROLLER_STROKE);
-							imageGraphics.setColor(dark ? Color.LIGHT_GRAY : Color.BLACK);
-							imageGraphics.draw(shape);
+							paintController(imageGraphics, shape, imageWidth, imageHeight, scaleX, dark);
 						} finally {
 							imageGraphics.dispose();
 						}
@@ -319,7 +448,23 @@ final class AssignmentsScrollPane extends JScrollPane {
 				}
 			}
 		};
-		centeringPanel.add(assignmentsPanel);
+		final var topSpacerConstraints = new GridBagConstraints();
+		topSpacerConstraints.gridx = 0;
+		topSpacerConstraints.gridy = 0;
+		topSpacerConstraints.weighty = 0.1d;
+		centeringPanel.add(Box.createGlue(), topSpacerConstraints);
+
+		final var assignmentsConstraints = new GridBagConstraints();
+		assignmentsConstraints.gridx = 0;
+		assignmentsConstraints.gridy = 1;
+		assignmentsConstraints.weighty = 0d;
+		centeringPanel.add(assignmentsPanel, assignmentsConstraints);
+
+		final var bottomSpacerConstraints = new GridBagConstraints();
+		bottomSpacerConstraints.gridx = 0;
+		bottomSpacerConstraints.gridy = 2;
+		bottomSpacerConstraints.weighty = 1d;
+		centeringPanel.add(Box.createGlue(), bottomSpacerConstraints);
 		setViewportView(centeringPanel);
 	}
 
